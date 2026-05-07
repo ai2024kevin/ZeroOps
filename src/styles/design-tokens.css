@@ -790,6 +790,39 @@ th {
   color: var(--text);
 }
 
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.export-menu {
+  position: relative;
+}
+
+.export-menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 20;
+  min-width: 11rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(6, 10, 19, 0.98);
+  box-shadow: var(--shadow);
+}
+
+.export-menu-list button {
+  width: 100%;
+  min-height: 2.25rem;
+  justify-content: flex-start;
+  border-radius: 0.75rem;
+  background: transparent;
+  box-shadow: none;
+}
+
 .ui-scroll-area {
   display: flex;
   flex-direction: column;

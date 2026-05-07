@@ -4,6 +4,7 @@ import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
 import { chooseSelectedId } from "../shared/masterDetail";
 import { formatTime } from "../../lib/format";
+import { downloadIncidentExport } from "./exportIncident";
 
 type IncidentDetail = {
   incident: Doc<"incidents">;
@@ -19,6 +20,7 @@ export function IncidentsPage() {
   const runDiagnosis = useAction(api.diagnoses.runForIncident);
   const [selectedId, setSelectedId] = useState<Id<"incidents"> | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
 
   const rows = useMemo(() => incidents.map((i) => ({ ...i, id: i._id })), [incidents]);
   const resolvedId = chooseSelectedId(rows, selectedId) as Id<"incidents"> | null;
@@ -41,6 +43,12 @@ export function IncidentsPage() {
     if (!confirm("Удалить инцидент?")) return;
     await deleteIncident({ incidentId: id });
     if (selectedId === id) setSelectedId(null);
+  }
+
+  function handleExport(format: "json" | "csv") {
+    if (!selected) return;
+    downloadIncidentExport(selected, format);
+    setExportOpen(false);
   }
 
   return (
@@ -78,7 +86,20 @@ export function IncidentsPage() {
           <div className="ui-card-header">
             <div className="panel-title-row">
               <h2 className="ui-card-title">Детали инцидента</h2>
-              {resolvedId ? <button type="button" onClick={() => handleDelete(resolvedId)}>Удалить</button> : null}
+              <div className="panel-actions">
+                {selected ? (
+                  <div className="export-menu">
+                    <button type="button" onClick={() => setExportOpen((open) => !open)}>Экспорт</button>
+                    {exportOpen ? (
+                      <div className="export-menu-list">
+                        <button type="button" onClick={() => handleExport("json")}>Export JSON</button>
+                        <button type="button" onClick={() => handleExport("csv")}>Export CSV</button>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+                {resolvedId ? <button type="button" onClick={() => handleDelete(resolvedId)}>Удалить</button> : null}
+              </div>
             </div>
           </div>
           <div className="ui-card-content">
