@@ -1,0 +1,24 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    depends_on:
+      - collector
+
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.collector
+    environment:
+      COLLECTOR_TARGET_URL: ${COLLECTOR_TARGET_URL:?COLLECTOR_TARGET_URL is required}
+      COLLECTOR_API_KEY: ${COLLECTOR_API_KEY:?COLLECTOR_API_KEY is required}
+      COLLECTOR_INTERVAL_SECONDS: ${COLLECTOR_INTERVAL_SECONDS:-60}
+      COLLECTOR_INCLUDE_LOGS: ${COLLECTOR_INCLUDE_LOGS:-false}
+      COLLECTOR_LOG_TAIL: ${COLLECTOR_LOG_TAIL:-80}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped

@@ -1,0 +1,10 @@
+{"service":"payment-api","level":"info","message":"Сервис запущен, порт 3000","ts":"2026-05-07T09:00:00Z"}
+{"service":"payment-api","level":"info","message":"Проверка здоровья: ответ 4 мс","ts":"2026-05-07T09:01:00Z"}
+{"service":"payment-api","level":"warning","message":"Медленный ответ от БД: 320 мс","ts":"2026-05-07T09:02:00Z"}
+{"service":"user-service","level":"warning","message":"Использование памяти 78%, выше порога","ts":"2026-05-07T09:03:00Z"}
+{"service":"user-service","level":"info","message":"Кеш прогрет, hit ratio 94%","ts":"2026-05-07T09:04:00Z"}
+{"service":"worker","level":"info","message":"Плановый перезапуск worker завершён","ts":"2026-05-07T09:05:00Z"}
+{"service":"payment-api","level":"error","message":"DB locked: timeout на запись, retry 3","ts":"2026-05-07T09:06:00Z"}
+{"service":"payment-api","level":"error","message":"Timeout to external service: payment-api не ответил за 30 с","ts":"2026-05-07T09:07:00Z"}
+{"service":"parser","level":"error","message":"ValueError in parser: некорректный формат JSON на входе","ts":"2026-05-07T09:08:00Z"}
+{"service":"gateway","level":"error","message":"Connection refused: backend port 3000 не отвечает","ts":"2026-05-07T09:09:00Z"}

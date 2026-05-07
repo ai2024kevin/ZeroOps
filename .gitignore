@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+collector/node_modules/
+
+# Build artifacts
+dist/
+collector/dist/
+coverage/
+test-results/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+OPENAI_API_KEY.local.txt
+*secret*
+*.key
+*.pem
+
+# Convex local state and credentials
+.convex/
+
+# Internal planning/session artifacts
+docs/superpowers/
+.planning/
+.gitnexus/
+.superpowers/
+
+# Local UI/test artifacts
+test-results/
+playwright-report/
+JSON_design_systems/
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archives and local exports
+*.tgz
+*.zip
+*.pen
